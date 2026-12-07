@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postdoc Applications — 2026/27 cycle</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --panel:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
+    --accent:#2f4b7c; --accent-soft:#e8edf6;
+    --red:#b42318; --red-soft:#fde8e6; --orange:#b54708; --orange-soft:#fdf0e1;
+    --amber:#8a6d00; --amber-soft:#fbf4d6; --green:#1f7a4d; --green-soft:#e3f4ea;
+    --grey-soft:#efeeea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141416; --panel:#1d1d20; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+      --accent:#8fb0e8; --accent-soft:#22304a;
+      --red:#ff8a80; --red-soft:#3a1d1b; --orange:#ffb066; --orange-soft:#3a2a18;
+      --amber:#e8cd5a; --amber-soft:#363018; --green:#6fd39d; --green-soft:#183326;
+      --grey-soft:#26262a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+  .stat .l{color:var(--muted);font-size:12.5px}
+  .stat.hot .n{color:var(--red)}
+  .timeline{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 10px;margin-bottom:16px}
+  .timeline h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+  .track{position:relative;height:74px;border-bottom:1px solid var(--line)}
+  .tick{position:absolute;bottom:-18px;font-size:11px;color:var(--muted);transform:translateX(-50%)}
+  .tickline{position:absolute;bottom:0;top:0;border-left:1px dashed var(--line)}
+  .dot{position:absolute;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);cursor:pointer;border:2px solid var(--panel)}
+  .dot:hover{outline:2px solid var(--accent)}
+  .todayline{position:absolute;top:0;bottom:0;border-left:2px solid var(--accent)}
+  .timeline .spacer{height:20px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:18px;position:sticky;top:0;z-index:5}
+  .controls input[type=search],.controls select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 8px;font:inherit}
+  .controls input[type=search]{flex:1 1 200px}
+  .controls label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+  .group{margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}
+  .group h2{font-size:15px;margin:0;font-weight:650}
+  .group .cd{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+  .card.submitted{opacity:.62}
+  .card.skipping{opacity:.45}
+  .head{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+  .pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .p-red{background:var(--red-soft);color:var(--red)} .p-orange{background:var(--orange-soft);color:var(--orange)}
+  .p-amber{background:var(--amber-soft);color:var(--amber)} .p-none{background:var(--grey-soft);color:var(--muted)}
+  .p-green{background:var(--green-soft);color:var(--green)} .p-blue{background:var(--accent-soft);color:var(--accent)}
+  .inst{font-weight:620}
+  .ttl{color:var(--muted);font-size:13px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .tag{font-size:11.5px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--muted)}
+  .tag.fit-High,.tag.fit-Medium-high{border-color:var(--green);color:var(--green)}
+  .tag.fit-Medium{border-color:var(--accent);color:var(--accent)}
+  .right{display:flex;gap:8px;align-items:center}
+  .right select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font:inherit;font-size:13px}
+  .chev{color:var(--muted);transition:transform .15s}
+  .card.open .chev{transform:rotate(90deg)}
+  .body{display:none;border-top:1px solid var(--line);padding:14px 16px 16px}
+  .card.open .body{display:block}
+  .grid{display:grid;grid-template-columns:150px 1fr;gap:6px 14px}
+  .grid .k{color:var(--muted);font-size:12.5px;padding-top:1px}
+  .grid ul{margin:0;padding-left:18px}
+  .grid a{color:var(--accent)}
+  .flag{background:var(--amber-soft);color:var(--ink);border-radius:7px;padding:6px 10px;margin:3px 0;font-size:13px}
+  .fitnote{font-size:13px}
+  .notes{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+  .notes textarea{flex:1 1 300px;min-height:56px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px;font:inherit;font-size:13px}
+  .notes label{font-size:13px;display:flex;gap:6px;align-items:center}
+  details.closed-sec{margin-top:30px}
+  details.closed-sec summary{cursor:pointer;font-weight:650;font-size:15px;color:var(--muted)}
+  .foot{margin-top:30px;color:var(--muted);font-size:12px}
+  .empty{color:var(--muted);padding:20px;text-align:center}
+  @media (max-width:640px){
+    .head{grid-template-columns:1fr;gap:6px}
+    .grid{grid-template-columns:1fr}
+    .grid .k{margin-top:6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Postdoc applications — 2026/27 cycle</h1>
+  <p class="sub">Sorted by the date to aim for (full-consideration deadline). Countdowns update every time you open the file. Click a card for full details.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="timeline">
+    <h3>Open deadlines from today</h3>
+    <div class="track" id="track"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search institute, person, topic…">
+    <select id="fCountry"><option value="">All countries</option></select>
+    <select id="fVia"><option value="">Any submission route</option></select>
+    <select id="fFit"><option value="">Any fit</option></select>
+    <select id="fStatus"><option value="">Any status</option></select>
+    <button class="btn" id="expandAll">Expand all</button>
+    <button class="btn" id="exportBtn" title="Download your statuses and notes as a JSON file">Export progress</button>
+    <button class="btn" id="importBtn">Import progress</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+
+  <div id="list"></div>
+  <details class="closed-sec" id="closedSec"><summary id="closedSum">Closed</summary><div id="closedList"></div></details>
+
+  <p class="foot">Statuses, notes and referee ticks are saved in this browser only (localStorage). Use Export/Import to move them to another device. Data compiled 7 Dec 2026 from the job pages you pasted; "Fit" and "Module" are suggestions — override them in your notes.</p>
+</div>
+
+<script>
+const APPS = [
+{
+  id:"naoj", inst:"National Astronomical Observatory of Japan (NAOJ)", group:"Host chosen from the 2027 project-topic list",
+  title:"FY2027 Project Research Fellow (General)", city:"Mitaka / host division", country:"Japan",
+  due:"2026-10-02", dueNote:"Closed 2 Oct 2026", via:"Portal / PDF instructions",
+  apply:"https://www.nao.ac.jp/contents/job-vacancy/20260904-project-research-fellow.pdf",
+  start:"FY2027", duration:"3 years (no extension)", salary:"350,000 JPY/month + commuting allowance up to 150,000 JPY",
+  positions:"2",
+  docs:["Follow the NAOJ PDF instructions","Cover letter must name the research project and the host researcher","Consult the host in advance about the application and research plan"],
+  letters:"See PDF instructions", contacts:[],
+  focus:"Up to 50% of time on duties for the host division; topic list: nao.ac.jp/contents/about-naoj/employment/task-list-2027.pdf",
+  flags:["You were preparing a topic-18 application with Kazunori Kohri, so mark it Submitted if that went in."],
+  module:"—", fit:"—", fitNote:"", src:"AAS Job Register"
+},
+{
+  id:"ipmu", inst:"Kavli IPMU, University of Tokyo", group:"Institute-wide postdoctoral fellowship",
+  title:"Postdoctoral Position 2026", city:"Kashiwa", country:"Japan",
+  due:"2026-11-15", dueTime:"16:59", dueNote:"Encouraged by 15 Nov 2026 (JST). AJO still lists it until 1 Apr 2027.",
+  via:"AJO", ajo:"32472", apply:"https://academicjobsonline.org/ajo/UTokyo/KavliIPMU/PD2026/apply",
+  start:"—", duration:"3 years", salary:"Highly competitive; start-up funding incl. travel (up to 3 months/yr abroad)",
+  docs:["ONE-page cover letter (achievements + research interest)","CV incl. email address and citizenship","Statement of research interests","List of publications"],
+  letters:"3+ via AJO", contacts:[{n:"Application inquiries",e:"academicjob-inquiry@ipmu.jp"}],
+  focus:"Astrophysics, data-driven discovery (ML/AI, LSS simulations), experiment, mathematics, science & society, theoretical physics (pheno, strings, QFT, gravitation & cosmology)",
+  flags:["This is the general fellowship, not the Thiele/JST PRESTO post you submitted on 27 Nov.","Still listed on AJO, so a late application may still be read."],
+  module:"Methods / Late Universe", fit:"Medium", fitNote:"Broad call; the data-driven-discovery centre suits your inference stack.", src:"AcademicJobsOnline"
+},
+{
+  id:"durham", inst:"Durham University — Institute for Computational Cosmology", group:"Robert and MeiLi Hefner Foundation Fellowship in Unbounded Cosmology",
+  title:"Research Fellowship in Computational Cosmology", city:"Durham", country:"United Kingdom",
+  due:"2026-11-27", dueNote:"Closed 27 Nov 2026 (AJO closed 28 Nov). Online interviews late Jan 2027.",
+  via:"AJO", ajo:"33173", apply:"https://academicjobsonline.org/ajo/jobs/33173",
+  start:"~Sep 2027 (negotiable)", duration:"5 years", salary:"Grade 7 from £39,560 or Grade 8 from £48,337 + research allowance",
+  docs:["CV (~3 pages) + publication list (no limit)","Covering letter (~1 page)","Mentoring, equality & inclusivity statement (~½ page)","Research proposal with a 5-year vision (3–4 pages)"],
+  letters:"3 via AJO", contacts:[{n:"Andrew Pontzen (ICC director)",e:"andrew.pontzen@durham.ac.uk"},{n:"Admin",e:"astro.admin@durham.ac.uk"}],
+  focus:"Bold, independent 5-year programme in computational cosmology, broadly interpreted; collaboration with ICC, CEA, CfAI, IPPP; outreach to philanthropic partners",
+  flags:[], module:"Methods", fit:"Medium", fitNote:"", src:"AcademicJobsOnline"
+},
+{
+  id:"bu", inst:"Boston University", group:"Brout Cosmology Group (Astronomy + Physics)",
+  title:"Postdoctoral Researcher in Observational Cosmology", city:"Boston, MA", country:"United States",
+  due:"2026-12-01", dueNote:"Full consideration by 1 Dec 2026", via:"Email", apply:"mailto:ereynold@bu.edu",
+  start:"1 Jan – 1 Jul 2027", duration:"2 years + possible extension", salary:"Research funds + funds to host a workshop at BU",
+  docs:["CV with publication list","Cover letter (1 page)","Statement of research accomplishments and future interests (max 5 pages)","Names + emails of 3 referees (letters on request)"],
+  letters:"Names only; letters requested later", contacts:[{n:"Erin Reynolds (applications)",e:"ereynold@bu.edu"},{n:"Dillon Brout (questions)",e:"dbrout@bu.edu"}],
+  focus:"SN Ia cosmology, H0 tension, distance measurements, systematics, peculiar velocities; DEBASS, LSST, DESI, Roman",
+  flags:["You planned to email Brout (Pantheon+ question) and apply, so mark it Submitted if done."],
+  module:"Late Universe", fit:"High", fitNote:"Direct match for the H0 distance-ladder project.", src:"AAS Job Register"
+},
+{
+  id:"bham-dhawan", inst:"University of Birmingham", group:"Astrophysics & Space Research — Suhail Dhawan (UKRI/ERC NGCOSMO)",
+  title:"Research Fellow in Cosmology with Transients", city:"Birmingham", country:"United Kingdom",
+  due:"2026-12-06", dueNote:"Closed 6 Dec 2026", via:"Portal (jobs.ac.uk)",
+  apply:"https://www.jobs.ac.uk/job/DTP600/research-fellow-in-cosmology-with-transients",
+  start:"Nominally July 2027 (negotiable)", duration:"2 years (extendable)", salary:"£37,000–39,999",
+  docs:["CV","Statement of past and future research (max 2 pages TOTAL)","Brief cover letter"],
+  letters:"3, emailed to Nicola Holloway (n.holloway@bham.ac.uk) by the deadline",
+  contacts:[{n:"Suhail Dhawan",e:"s.dhawan@bham.ac.uk"},{n:"Nicola Holloway (letters)",e:"n.holloway@bham.ac.uk"}],
+  focus:"H0 from lensed SNe, local distance ladder, SN dark-energy inference, LSST×Euclid",
+  flags:["Closed yesterday, but your distance-ladder project matches it directly. It's worth emailing Dhawan to ask whether a late application is possible."],
+  module:"Late Universe", fit:"High", fitNote:"The local-distance-ladder H0 line is your project.", src:"AAS Job Register"
+},
+{
+  id:"bologna", inst:"University of Bologna & INFN Bologna", group:"Joint Theory Group (DIFA + INFN)",
+  title:"Expression of interest — Postdoc in Theoretical Physics", city:"Bologna", country:"Italy",
+  due:"2026-12-13", dueNote:"Application and all letters by 13 Dec 2026", via:"Email", apply:"mailto:postdoc.theory@lists.bo.infn.it",
+  start:"Fall 2027", duration:"2 years", salary:"—",
+  docs:["ONE single PDF attached to the email, containing:","Cover letter: research keywords, which group members you'd collaborate with, names + emails of 3 referees","CV incl. ORCID iD (0009-0003-0372-2359) and the exact date of your Master's degree","List of publications","Research statement","Declaration that you've read/accept the INFN personal-data policy (can sit in the cover letter)"],
+  letters:"3, referees email postdoc.theory@lists.bo.infn.it by the same deadline",
+  contacts:[{n:"Michele Cicoli",e:"postdoc.theory@lists.bo.infn.it"}],
+  focus:"Integrability, (SUSY) gauge/gravity, classical & quantum gravity, black holes and theoretical cosmology, worldline methods",
+  flags:["Eligibility: Master's obtained after March 2021. Your 2022 MSc qualifies.","INFN data policy: dpo.infn.it/wp-content/uploads/2020/07/Informativa_generale_181204_EN.pdf"],
+  module:"Early Universe", fit:"Medium", fitNote:"Theoretical cosmology is one listed line; the rest is formal.", src:"INSPIRE-HEP Jobs"
+},
+{
+  id:"colibri", inst:"AIM / CEA Paris-Saclay (CNRS)", group:"LCEG — Sandrine Codis & Alexandre Barthelemy (ERC COLIBRI)",
+  title:"Postdoctoral fellowship in theoretical cosmology / LSS", city:"Gif-sur-Yvette (Paris)", country:"France",
+  due:"2026-12-13", dueNote:"Full consideration up to 13 Dec 2026", via:"Email", apply:"mailto:colibri.fellow@gmail.com",
+  start:"Fall 2027", duration:"2+1 years", salary:"By experience; significant conference/travel/equipment funds",
+  docs:["ONE single PDF containing:","CV (max 2 pages)","Publication list","Review of previous work + statement of research interests (max 4 pages)"],
+  letters:"2–3, sent directly to colibri.fellow@gmail.com", contacts:[{n:"Codis & Barthelemy",e:"colibri.fellow@gmail.com"}],
+  focus:"Theoretical LSS/cosmology: primordial cosmology, cosmic web, alternative dark matter, modified gravity, backreaction; Euclid environment",
+  flags:["They welcome questions at the same address."],
+  module:"Late Universe / Early Universe", fit:"Medium", fitNote:"Alternative-DM and primordial lines connect to your DESI non-CDM and inflation work.", src:"AAS Job Register"
+},
+{
+  id:"ifae-lsst", inst:"IFAE Barcelona", group:"Observational Cosmology group (LSST DESC, DESI, Euclid)",
+  title:"2+1 yr postdoc on LSST analysis and cross-survey analyses", city:"Barcelona", country:"Spain",
+  due:"2026-12-13", dueNote:"Closing 13 Dec 2026", via:"Email", apply:"mailto:afont@ifae.es,rrhh@ifae.es?subject=IFAE2026/43_COSMOLOGY_Postdoc",
+  start:"—", duration:"2 years (+ extension subject to funding)", salary:"€38,000–43,000",
+  docs:["Email to BOTH afont@ifae.es and rrhh@ifae.es","Subject line: IFAE2026/43_COSMOLOGY_Postdoc","Cover letter","Updated CV"],
+  letters:"Up to 2, sent to the same addresses by the closing date",
+  contacts:[{n:"Andreu Font-Ribera",e:"afont@ifae.es"},{n:"IFAE HR",e:"rrhh@ifae.es"}],
+  focus:"New methods for galaxy-survey analysis applied to LSST DR1 (2028); cross-correlations with DESI and CMB",
+  flags:["Requires survey data-analysis experience and HPC."],
+  module:"Late Universe / Methods", fit:"Low–medium", fitNote:"Your DESI/CMB likelihood work is adjacent, but they want survey-pipeline experience.", src:"AAS Job Register"
+},
+{
+  id:"kek-qup", inst:"KEK — QUP (WPI centre)", group:"PIs: Kazunori Nakayama or Volodymyr Takhistov",
+  title:"QUP Postdoctoral Fellows in Theoretical Physics", city:"Tsukuba", country:"Japan",
+  due:"2026-12-15", dueTime:"16:59", dueNote:"15 Dec 2026, 16:59 Israel time (23:59 JST)", via:"AJO", ajo:"33352",
+  apply:"https://academicjobsonline.org/ajo/jobs/33352",
+  start:"—", duration:"Annual contracts, max 3 years", salary:"Comparable to prestigious institutions",
+  docs:["CV incl. email address and citizenship","Statement of research interests","List of publications"],
+  letters:"3+ via AJO", contacts:[{n:"QUP job inquiries",e:"qup_job_inquiry@ml.post.kek.jp"}],
+  focus:"Particle pheno, cosmology, astroparticle, neutrinos, quantum sensing; bridging theory with experiments and observations",
+  flags:["No cover letter requested.","Separate from the KEK Theory Center thread with Yuko Urakawa."],
+  module:"Early Universe / GW-PTA", fit:"Medium-high", fitNote:"Cosmology plus a theory-to-observation emphasis; Takhistov works on PBHs.", src:"AcademicJobsOnline"
+},
+{
+  id:"tuwien", inst:"TU Wien", group:"Fundamental Interactions — Gerben Oling (ERC StG)",
+  title:"Postdoc in theoretical high-energy and gravitational physics", city:"Vienna", country:"Austria",
+  due:"2026-12-16", dueNote:"16 Dec 2026", via:"AJO", ajo:"32558", apply:"https://academicjobsonline.org/ajo/jobs/32558",
+  start:"Fall 2027", duration:"2 years + 1 by mutual agreement", salary:"€71,113–78,575 gross/yr (≈€47–51k net) + travel allowance",
+  docs:["Required documents aren't in the INSPIRE ad. Check the AJO page."],
+  letters:"Via AJO #32558", contacts:[{n:"Gerben Oling",e:"gerben.oling@tuwien.ac.at"}],
+  focus:"GR, string theory, holography; non-Lorentzian geometry a plus (Grumiller, Romatschke, Rebhan)",
+  flags:[], module:"Early Universe", fit:"Low", fitNote:"Formal GR/holography, so little overlap.", src:"INSPIRE-HEP Jobs"
+},
+{
+  id:"ipht", inst:"CEA-Saclay — Institut de Physique Théorique (IPhT)", group:"Bellazzini (ANR SEFT) · De Angelis (ANR QFTtoGWs) · Heissenberg (ERC UREikA)",
+  title:"Postdoctoral Positions in High-Energy Theory", city:"Gif-sur-Yvette", country:"France",
+  due:"2026-12-18", dueNote:"Full consideration by 18 Dec; AJO closes 19 Dec 06:59 Israel time", via:"AJO", ajo:"32841",
+  apply:"https://academicjobsonline.org/ajo/jobs/32841",
+  start:"Sep/Oct 2027", duration:"Two 3-year + one or two 2-year positions", salary:"—",
+  docs:["CV","Publication list (optional)","Brief research statement"],
+  letters:"2–3 via AJO",
+  contacts:[{n:"Brando Bellazzini",e:"brando.bellazzini@ipht.fr"},{n:"Stefano De Angelis",e:"stefano.de-angelis@ipht.fr"},{n:"Carlo Heissenberg",e:"carlo.heissenberg@ipht.fr"}],
+  focus:"Amplitudes, GW observables & waveforms from QFT, eikonal, IR/EFT constraints, soft theorems, celestial/Carroll holography",
+  flags:["No cover letter requested.","Related IPhT staff: Valerio De Luca, Filippo Vernizzi, Hyungjin Kim (cosmology)."],
+  module:"GW-PTA", fit:"Low", fitNote:"Precision-QFT focus; other areas only for exceptional candidates.", src:"AcademicJobsOnline"
+},
+{
+  id:"lapth-miai", inst:"LAPTh (CNRS / Univ. Savoie Mont Blanc)", group:"Mathematical Physics group — G. Bruno De Luca (MIAI AI cluster)",
+  title:"Postdoc in Quantum gravity, Cosmology, and AI for Science", city:"Annecy", country:"France",
+  due:"2026-12-18", dueNote:"Application AND letters by 18 Dec for full consideration; open until filled", via:"AJO", ajo:"33159",
+  apply:"https://academicjobsonline.org/ajo/jobs/33159",
+  start:"Sep 2027 (some flexibility)", duration:"3 years", salary:"USMB scale; dedicated computing + travel support",
+  docs:["Cover letter","CV with publication list","Research statement (past work + future interests)"],
+  letters:"3+ via AJO, which must arrive by 18 Dec", contacts:[{n:"G. Bruno De Luca",e:"deluca@lapth.cnrs.fr"}],
+  focus:"Dark energy in string/M-theory; ML for solving compactification equations; physics of learning (optimisation, sampling, scaling laws)",
+  flags:["This is a different call from the ADACSI / DarkES posts Azadeh Moradinezhad invited you to.","ML experience welcome but not required; no French needed; co-supervision of a new PhD student."],
+  module:"Methods / Late Universe", fit:"Medium", fitNote:"The dark-energy and ML angle suits your stack; string compactification is outside your area.", src:"AcademicJobsOnline"
+},
+{
+  id:"icrar", inst:"University of Western Australia — ICRAR", group:"Theory, Computational & Modelling group (Claudia Lagos)",
+  title:"Jim Buckee Fellowship / Research Associate in BH & Galaxy Formation", city:"Perth", country:"Australia",
+  due:"2026-12-18", dueNote:"18 Dec 2026. Refs: Buckee Fellowship 524897, Research Associate 524900", via:"Portal (UWA jobs)", apply:"",
+  start:"Negotiable", duration:"Fellowship 3 yr; RA 2 yr (+1–2)", salary:"Up to 17% superannuation, flexible working",
+  docs:["CV incl. publications + contact details for 2 referees","Buckee Fellowship: 1-page research achievements + 2-page 3-year proposal","Research Associate: ≤2-page statement on selection criteria, experience, interest","A separate application for each position"],
+  letters:"2 referees (contact details)", contacts:[{n:"Claudia Lagos",e:"claudia.lagos@uwa.edu.au"}],
+  focus:"Computational galaxy formation for SKA pathfinders; black-hole seeding models in Shark",
+  flags:["The application link in your paste was truncated. Search UWA jobs for refs 524897 / 524900."],
+  module:"Methods", fit:"Low", fitNote:"Galaxy-formation simulations, so little overlap.", src:"AAS Job Register"
+},
+{
+  id:"tdli-theory", inst:"Tsung-Dao Lee Institute, SJTU", group:"Particle & Nuclear Division — theory group",
+  title:"Postdoc — Theory, Particle and Nuclear Division", city:"Shanghai", country:"China",
+  due:"2026-12-20", dueNote:"Ad text: 20 Dec; AJO closes 21 Dec 10:29 IST (06:59 Israel)", via:"AJO", ajo:"32303",
+  apply:"https://academicjobsonline.org/ajo/jobs/32303",
+  start:"Fall 2027", duration:"2+1 years (+3 more possible)", salary:"Comparable to US; TDLI Fellowship adds 100,000 CNY start-up",
+  docs:["Cover letter","CV that includes date of birth and date of PhD","Research statement","Publication list"],
+  letters:"3+ via AJO", contacts:[{n:"Zi Yang",e:"ziyang@sjtu.edu.cn"},{n:"Yuichiro Nakai",e:"ynakai@sjtu.edu.cn"}],
+  focus:"BSM, neutrino/flavour, astroparticle, early-universe QFT & GWs, baryogenesis, DM, QCD/lattice, EFT, nuclear astrophysics",
+  flags:["CV must show DOB (12 Dec 1998) and the PhD date: say defended 17 Jun 2026, degree expected Jan 2027.","You gave a research talk to Shao-Feng Ge, who is in this group, and you'd also written to Nakai, Ai and Chen."],
+  module:"Early Universe / GW-PTA", fit:"Medium-high", fitNote:"Early-universe and GW line, and you already know the faculty.", src:"AcademicJobsOnline"
+},
+{
+  id:"tdli-prize", inst:"Tsung-Dao Lee Institute, SJTU", group:"Astronomy & Astrophysics Division",
+  title:"T. D. Lee Prize Postdoctoral Fellowships in Astrophysics", city:"Shanghai", country:"China",
+  due:"2026-12-20", dueNote:"Full consideration before 20 Dec; AJO closes 21 Dec 06:59 Israel time", via:"AJO", ajo:"32597",
+  apply:"https://academicjobsonline.org/ajo/jobs/32597",
+  start:"Sep 2027 (flexible)", duration:"3 years + renewal", salary:"Min 312,000 RMB/yr + housing subsidy + own research fund", positions:"4",
+  docs:["Cover letter","CV incl. publication list","Research statement (max 3 pages)"],
+  letters:"3 via AJO", contacts:[{n:"Selection committee",e:"leeastronomy@sjtu.edu.cn"}],
+  focus:"All astrophysics incl. cosmology and AI data analysis; new 4.4 m spectroscopic telescope (early 2027)",
+  flags:["You're automatically considered for grant-funded postdocs with TDLI astro faculty.","Zhen Pan (TDLI) told you TDLI postdoc positions open in the fall."],
+  module:"Late Universe / GW-PTA", fit:"Medium", fitNote:"Prize fellowship, so frame it as an independent agenda.", src:"AcademicJobsOnline / AAS"
+},
+{
+  id:"huji-astro", inst:"Hebrew University of Jerusalem", group:"Center for Astrophysics and Planetary Science",
+  title:"Postdoctoral Fellowships (Center for Astrophysics)", city:"Jerusalem", country:"Israel",
+  due:"2026-12-20", dueNote:"20 Dec 2026", via:"Email", apply:"mailto:christinak@savion.huji.ac.il",
+  start:"Fall 2027", duration:"—", salary:"—", positions:"5",
+  docs:["CV with publication list","Brief summary of research"],
+  letters:"3, sent directly to christinak@savion.huji.ac.il", contacts:[{n:"Christina Khoury",e:"christinak@savion.huji.ac.il"}],
+  focus:"Core faculty: Dalya Baron, Sivan Ginzburg, Assaf Horesh, Nir Mandelker, Tsvi Piran, Re'em Sari, Nir Shaviv",
+  flags:["Early applications (by 10 Nov) entered a larger funding pool. That window has passed.","Local, so no relocation needed."],
+  module:"Late Universe", fit:"Low–medium", fitNote:"Astro-centred (transients, galaxies, GRBs); cosmological inference is less central.", src:"AAS Job Register"
+},
+{
+  id:"pisa", inst:"University of Pisa", group:"Leonardo Gualtieri (PRIN ET-STAR, Einstein Telescope)",
+  title:"Postdoc in Gravitational Wave Theory and Phenomenology", city:"Pisa", country:"Italy",
+  due:"2026-12-21", dueNote:"Expressions of interest by 21 Dec 2026", via:"Google form", apply:"https://forms.gle/NujhZnitKw7GTp98A",
+  start:"Autumn 2027 (≤1 Nov); as early as Mar 2027 possible", duration:"2 years", salary:"Competitive with international standards",
+  docs:["CV","Brief statement of research interests","Names + contact details of 2 potential referees"],
+  letters:"None yet, just 2 referee names", contacts:[{n:"Leonardo Gualtieri",e:"leonardo.gualtieri@unipi.it"}],
+  focus:"ET science: beyond-GR BBH waveforms, NS matter, new fundamental fields, ringdown",
+  flags:["This is an expression of interest only; UniPi's formal selection follows.","Planned: a short email to Gualtieri first, with a question on arXiv:2610.36037."],
+  module:"GW-PTA", fit:"Medium", fitNote:"GW phenomenology and ET forecasting suit your inference angle; waveform modelling is new to you.", src:"Hyperspace@gu"
+},
+{
+  id:"kasi", inst:"Korea Astronomy and Space Science Institute (KASI)", group:"Institute-wide 2027A call — 7 positions across 7 fields",
+  title:"2027A Postdoctoral Researcher", city:"Daejeon", country:"South Korea",
+  due:"2026-12-22", dueNote:"22 Dec 2026", via:"Portal (KASI)", apply:"https://kasi.fairy.im/announcement/detail/34",
+  start:"Within 2027", duration:"2 years (extendable)", salary:"~44.4M KRW/yr (~$30.5k) + research budget, airfare, dorm", positions:"7",
+  docs:["See the full announcement on the KASI portal"],
+  letters:"See portal", contacts:[{n:"HR team",e:"hradmin@kasi.re.kr"}],
+  focus:"Seven research fields, listed in the announcement",
+  flags:["Check whether one of the 7 fields is cosmology.","Separate from CosKASI: Parkinson said his group isn't hiring this year, and the Sejong fellowship route with him is still open.","Eligibility: PhD within 7 years of appointment (or expected by then)."],
+  module:"Late Universe", fit:"Depends on fields", fitNote:"", src:"AAS Job Register"
+},
+{
+  id:"ifae-gravnet", inst:"IFAE Barcelona — Theory Division", group:"GravNet ERC Synergy (Diego Blas)",
+  title:"ERC postdocs: theory for high-frequency GW searches", city:"Barcelona", country:"Spain",
+  due:"2026-12-31", dueNote:"31 Dec 2026 (AJO closes 1 Jan 06:59 Israel time)", via:"AJO", ajo:"33210",
+  apply:"https://academicjobsonline.org/ajo/jobs/33210",
+  start:"Fall 2027", duration:"2–3 years", salary:"—", positions:"1–2",
+  docs:["CV (PDF)","Statement of research interests (PDF)","Publication list (PDF) with your INSPIRE-HEP URL on the FIRST line"],
+  letters:"3 via AJO", contacts:[{n:"Diego Blas",e:"dblas@ifae.es"}],
+  focus:"Detector response to GWs in EM cavities, sensitivity calculations, network configurations, quantum sensing",
+  flags:["Shortlisted candidates are interviewed; the HEP Postdoc Deadline Accord applies.","You drafted an outreach email to Blas in Oct 2026. Check whether it went out."],
+  module:"GW-PTA / Methods", fit:"Medium", fitNote:"Sensitivity forecasting fits; the lab/quantum-sensing side is new.", src:"AcademicJobsOnline"
+},
+{
+  id:"ncts", inst:"NCTS Physics Division (National Taiwan University)", group:"TG2.1 HE pheno · TG2.2 HE theory · TG2.3 Theoretical & Computational Astrophysics",
+  title:"Postdoctoral Research Scholars (HEP, pheno, astro, cosmology)", city:"Taipei", country:"Taiwan",
+  due:"2026-12-31", hardClose:"2027-04-01", dueNote:"Complete application incl. letters by 31 Dec for full consideration; open until 1 Apr 2027",
+  via:"AJO", ajo:"32554", apply:"https://academicjobsonline.org/ajo/jobs/32554",
+  start:"1 Sep 2027 (negotiable)", duration:"1 year, renewable to 3", salary:"By experience; health insurance, relocation airfare; TG2.3 gives NTD 100k/yr research funds",
+  docs:["Cover letter that names the research area(s) you're applying to","CV","Publication list","Research statement"],
+  letters:"3 via AJO, by 31 Dec",
+  contacts:[{n:"Meng-Ru Wu (TG2.1)",e:"mwu@as.edu.tw"},{n:"Dimitrios Giataganas (TG2.2)",e:"dimitrios.giataganas@gmail.com"},{n:"Min-Kai Lin (TG2.3)",e:"mklin@asiaa.sinica.edu.tw"},{n:"Chao-Jung Kuo (admin)",e:"chaojungkuo@phys.ntu.edu.tw"}],
+  focus:"Theoretical HEP, particle pheno, theoretical & computational astrophysics, cosmology; can work at partner institutions in Taiwan",
+  flags:[], module:"Early Universe / GW-PTA", fit:"Medium", fitNote:"A broad call where cosmology is explicitly in scope.", src:"AcademicJobsOnline"
+},
+{
+  id:"ihep-yin", inst:"IHEP, Chinese Academy of Sciences", group:"Zhewei Yin group (via CCAST posting)",
+  title:"Postdoctoral Position in Theoretical Physics", city:"Beijing", country:"China",
+  due:"2026-12-31", hardClose:"2027-04-01", dueNote:"Priority by 31 Dec 2026; considered until filled (listed to 1 Apr 2027)",
+  via:"AJO", ajo:"32628", apply:"https://academicjobsonline.org/ajo/jobs/32628",
+  start:"Fall 2027", duration:"1+1 years", salary:"CNY 250,000 + negotiable supplement",
+  docs:["CV","Statement of research interests","Publication list","On the AJO form: choose Theoretical Physics Division and Zhewei Yin as preferred supervisor"],
+  letters:"3 via AJO #32628", contacts:[{n:"Zhewei Yin",e:"yinzw@ihep.ac.cn"}],
+  focus:"Scattering amplitudes & EFT; links to pheno, GW physics, quantum information",
+  flags:["Outstanding applicants can be considered for the CCAST Fellowship."],
+  module:"GW-PTA", fit:"Low", fitNote:"Amplitudes-focused.", src:"INSPIRE-HEP Jobs"
+},
+{
+  id:"as-wu", inst:"Academia Sinica, Institute of Physics", group:"Theoretical Nuclear & Particle Astrophysics — Meng-Ru Wu",
+  title:"Postdoc in Theoretical Nuclear and Particle Astrophysics", city:"Taipei", country:"Taiwan",
+  due:"2026-12-31", dueNote:"Screening starts 1 Jan 2027; letters by 1 Jan 06:59 Israel time; late applications considered",
+  via:"AJO", ajo:"32878", apply:"https://academicjobsonline.org/ajo/jobs/32878",
+  start:"—", duration:"2 years (+ extension)", salary:"—",
+  docs:["CV","Research statement","Publication list"],
+  letters:"2+ via AJO", contacts:[{n:"Meng-Ru Wu",e:"mwu@as.edu.tw"}],
+  focus:"Neutrino astrophysics, heavy-element nucleosynthesis, astrophysical probes of BSM physics",
+  flags:["You can apply for Academia Sinica independent fellowships during the contract.","Meng-Ru Wu also coordinates NCTS TG2.1."],
+  module:"Early Universe", fit:"Low", fitNote:"Neutrino/nuclear astro.", src:"AcademicJobsOnline"
+},
+{
+  id:"imperial", inst:"Imperial College London", group:"Abdus Salam Centre for Theoretical Physics",
+  title:"Research Associate (postdoc) in Theoretical Physics", city:"London", country:"United Kingdom",
+  due:"2027-01-06", dueNote:"6 Jan 2027", via:"AJO", ajo:"33535", apply:"https://academicjobsonline.org/ajo/jobs/33535",
+  start:"1 Oct 2027", duration:"Up to 24 months", salary:"—",
+  docs:["Cover letter","CV","Research statement","Put your INSPIRE-HEP profile link in the AJO 'Link' field"],
+  letters:"3+ via AJO #33535", contacts:[{n:"Claudia de Rham",e:"c.de-rham@imperial.ac.uk"}],
+  focus:"QFT, gravity, strings, black holes, holography, amplitudes, cosmology, EFTs (cosmology: Contaldi, Magueijo, Rajantie, Tolley)",
+  flags:["Essential criteria include mentoring, international talks and collaboration networks, so address each one explicitly."],
+  module:"Early Universe", fit:"Low–medium", fitNote:"Cosmology is in scope, but the centre leans formal.", src:"INSPIRE-HEP Jobs"
+},
+{
+  id:"itp-pi", inst:"ITP, Chinese Academy of Sciences", group:"Shi Pi group",
+  title:"Postdoc in Theoretical Cosmology and Gravitational-Wave Physics", city:"Beijing", country:"China",
+  due:"2027-01-10", dueNote:"10 Jan 2027; rolling review, so apply early", via:"Email", apply:"mailto:fuyue@itp.ac.cn?subject=[ITP-PD2026] Application",
+  start:"Flexible", duration:"2 years (+1)", salary:"—",
+  docs:["Email subject must START with [ITP-PD2026]","Cover letter","CV with publication list","Research statement"],
+  letters:"≥2, including your doctoral supervisor (Ido); referees email fuyue@itp.ac.cn with the same [ITP-PD2026] subject prefix",
+  contacts:[{n:"Yue Fu (applications)",e:"fuyue@itp.ac.cn"},{n:"Shi Pi (science)",e:"shi.pi@itp.ac.cn"}],
+  focus:"Cosmological perturbations, inflation, non-Gaussianity, PBHs; early-universe SGWBs for PTAs and LISA",
+  flags:["Also on AJO as #33398 (for information).","This is the one place where the PBH comb can be a secondary card."],
+  module:"GW-PTA / Early Universe", fit:"High", fitNote:"The closest match in the list: PTA SGWB, inflation vs ACT, extra radiation.", src:"INSPIRE-HEP Jobs"
+},
+{
+  id:"heidelberg", inst:"Heidelberg University — ARI / ZAH", group:"Max Gronke (ERC StG ReMMU, ASGARD group)",
+  title:"Postdoc in Theoretical/Computational Astrophysics (radiative transfer)", city:"Heidelberg", country:"Germany",
+  due:"2027-01-10", dueNote:"Full consideration by 10 Jan 2027", via:"Email", apply:"mailto:max.gronke@uni-heidelberg.de?subject=ReMMU RT postdoc application",
+  start:"1 Jul 2027 (negotiable)", duration:"2 years (+1 likely)", salary:"TV-L E13",
+  docs:["ONE PDF: cover letter, CV, publication list, 2–3 page research statement","Subject must contain: ReMMU RT postdoc application"],
+  letters:"2–3 to the same address, subject containing “ReMMU RT postdoc letter”", contacts:[{n:"Max Gronke",e:"max.gronke@uni-heidelberg.de"}],
+  focus:"Multiphase radiative transfer, LyC escape, reionization, line transfer, synthetic observables",
+  flags:["Requires demonstrated radiative-transfer / emission-line modelling experience."],
+  module:"Methods", fit:"Low", fitNote:"RT/hydro specialism.", src:"AAS Job Register"
+},
+{
+  id:"bgu-palti", inst:"Ben-Gurion University of the Negev", group:"Eran Palti — string theory group",
+  title:"Postdoc in theoretical high-energy physics", city:"Beer Sheva", country:"Israel",
+  due:"2027-01-15", dueNote:"15 Jan 2027 (AJO closes 16 Jan 06:59 Israel time)", via:"AJO", ajo:"33027",
+  apply:"https://academicjobsonline.org/ajo/jobs/33027",
+  start:"—", duration:"2 years", salary:"Competitive + travel support",
+  docs:["CV","List of publications","Statement of research interests","Cover letter (optional)"],
+  letters:"3 via AJO", contacts:[{n:"Eran Palti",e:"palti@bgu.ac.il"}],
+  focus:"String theory, quantum gravity, swampland, QFT, cosmology, particle physics",
+  flags:["Local."], module:"Early Universe", fit:"Low", fitNote:"Swampland focus; swampland-vs-DESI dark energy could serve as a bridge.", src:"AcademicJobsOnline"
+},
+{
+  id:"hku", inst:"The University of Hong Kong", group:"Stephen C.Y. Ng (Ref. 537993)",
+  title:"Post-doctoral Fellow in High-Energy Astrophysics", city:"Hong Kong", country:"Hong Kong",
+  due:"2027-01-31", dueNote:"Review starts ASAP and continues until 31 Jan 2027 or until filled", via:"Portal (HKU jobs)", apply:"",
+  start:"As soon as possible", duration:"2 years (renewable)", salary:"Competitive; salaries tax ≤15%",
+  docs:["CV incl. publication list","Cover letter","Research statement"],
+  letters:"3, emailed directly to stephen_ng@hku.hk", contacts:[{n:"Stephen Ng",e:"stephen_ng@hku.hk"}],
+  focus:"Neutron stars, pulsar wind nebulae, supernova remnants; radio-interferometer / X-ray data",
+  flags:["Rolling review, so earlier is better.","The application link in your paste was truncated. Search jobs.hku.hk for ref 537993."],
+  module:"Methods", fit:"Low", fitNote:"X-ray/radio pulsar astrophysics.", src:"AAS Job Register"
+},
+{
+  id:"huji-hep", inst:"Hebrew University of Jerusalem", group:"Particle Theory — Yonit Hochberg, Eric Kuflik, Ofri Telem",
+  title:"Postdoctoral researchers in hep-ph / hep-th (HUJIHEP)", city:"Jerusalem", country:"Israel",
+  due:"2027-02-20", dueNote:"AJO closes 21 Feb 2027, 06:59 Israel time", via:"AJO", ajo:"33471",
+  apply:"https://academicjobsonline.org/ajo/jobs/33471",
+  start:"—", duration:"—", salary:"Travel support for US/EU visits",
+  docs:["Cover letter","CV","Publication list","(No research statement listed)"],
+  letters:"3+ via AJO",
+  contacts:[{n:"Eric Kuflik",e:"eric.kuflic@mail.huji.ac.il"},{n:"Ofri Telem",e:"ofri.telem@mail.huji.ac.il"}],
+  focus:"DM searches, BSM model building, amplitudes, generalised symmetries, GR, AI for physics; gr-qc applicants welcome",
+  flags:["Kuflik's email in the ad reads “kuflic”, which may be a typo for “kuflik”. Verify it before emailing.","Local."],
+  module:"Early Universe / Methods", fit:"Low–medium", fitNote:"DM plus AI-for-physics connect to your work.", src:"AcademicJobsOnline"
+},
+{
+  id:"bimsa", inst:"Beijing Institute of Mathematical Sciences and Applications (BIMSA)", group:"Institute-wide",
+  title:"Postdoctoral positions (math, theoretical physics, CS)", city:"Beijing", country:"China",
+  due:null, hardClose:"2027-10-29", dueNote:"No deadline: rolling, listed until 29 Oct 2027", via:"AJO", ajo:"33193",
+  apply:"https://academicjobsonline.org/ajo/jobs/33193",
+  start:"—", duration:"2 years (+1)", salary:"RMB 300k–500k/yr (~$42–70k), subsidised housing, travel grants",
+  docs:["Cover letter","CV","Research statement","Publication list with links to selected publications"],
+  letters:"3 via AJO", contacts:[{n:"Nicole Wang (HR)",e:"hr@bimsa.cn"}],
+  focus:"All of mathematics, theoretical physics, CS and applications; groups at bimsa.cn/yjtd",
+  flags:[], module:"Methods", fit:"Low", fitNote:"Math-phys centred; good salary as a fallback.", src:"AcademicJobsOnline"
+}
+];
+
+/* ---------- state ---------- */
+const KEY = "amresh-postdoc-tracker-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function st(id){ return state[id] || (state[id] = {status:"Not started", notes:"", refs:false}); }
+
+/* ---------- dates ---------- */
+const DAY = 86400000;
+function dOnly(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+const today = dOnly(new Date());
+function parse(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function daysLeft(a){ return a.due ? Math.round((parse(a.due) - today)/DAY) : null; }
+function fmt(s){ return parse(s).toLocaleDateString("en-GB",{weekday:"short", day:"numeric", month:"short", year:"numeric"}); }
+function countdown(n){
+  if (n === null) return "Rolling";
+  if (n === 0) return "Today";
+  if (n === 1) return "Tomorrow";
+  if (n > 0) return "in " + n + " days";
+  if (n === -1) return "Closed yesterday";
+  return "Closed " + (-n) + " days ago";
+}
+function pillClass(n){
+  if (n === null) return "p-blue";
+  if (n < 0) return "p-none";
+  if (n <= 3) return "p-red";
+  if (n <= 7) return "p-orange";
+  if (n <= 14) return "p-amber";
+  return "p-none";
+}
+function viaKey(a){ return a.via.split(" ")[0].replace("Google","Form"); }
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const STATUSES = ["Not started","Drafting","Submitted","Skipping"];
+
+function cardHTML(a){
+  const n = daysLeft(a), s = st(a.id);
+  const linkTxt = a.apply ? (a.apply.startsWith("mailto:") ? a.apply.replace("mailto:","").split("?")[0] : a.apply) : "";
+  const contacts = a.contacts.length ? a.contacts.map(c => `${esc(c.n)} — <a href="mailto:${esc(c.e)}">${esc(c.e)}</a>`).join("<br>") : "—";
+  const rows = [
+    ["Deadline", (a.due ? "<b>" + esc(fmt(a.due)) + (a.dueTime ? ", " + a.dueTime + " Israel time" : "") + "</b><br>" : "") + `<span style="color:var(--muted)">${esc(a.dueNote)}</span>`],
+    ["Submit via", esc(a.via) + (a.ajo ? " #" + a.ajo : "") + (a.apply ? `<br><a href="${esc(a.apply)}" target="_blank" rel="noopener">${esc(linkTxt)}</a>` : "")],
+    ["Documents", "<ul>" + a.docs.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul>"],
+    ["Letters", esc(a.letters)],
+    ["Contacts", contacts],
+    ["Research focus", esc(a.focus)],
+    ["Start", esc(a.start)],
+    ["Duration", esc(a.duration)],
+    ["Salary / support", esc(a.salary)]
+  ];
+  if (a.positions) rows.push(["Positions", esc(a.positions)]);
+  if (a.fitNote || a.module !== "—") rows.push(["Fit (my read)", `<span class="fitnote"><b>${esc(a.fit)}</b>${a.fitNote ? " — " + esc(a.fitNote) : ""}<br>Suggested statement module: ${esc(a.module)}</span>`]);
+  rows.push(["Source", esc(a.src)]);
+  const flags = a.flags.map(f => `<div class="flag">${esc(f)}</div>`).join("");
+  return `
+  <div class="card ${s.status==="Submitted"?"submitted":""} ${s.status==="Skipping"?"skipping":""}" id="c-${a.id}" data-id="${a.id}">
+    <div class="head">
+      <span class="pill ${pillClass(n)}">${countdown(n)}</span>
+      <div>
+        <div class="inst">${esc(a.inst)}</div>
+        <div class="ttl">${esc(a.title)}</div>
+        <div class="meta">
+          <span class="tag">${esc(a.city)}, ${esc(a.country)}</span>
+          <span class="tag">${esc(a.via)}${a.ajo?" #"+a.ajo:""}</span>
+          <span class="tag fit-${esc(a.fit.replace(/[^A-Za-z]/g,"-").replace(/-+$/,""))}">Fit: ${esc(a.fit)}</span>
+          ${s.refs ? '<span class="tag" style="border-color:var(--green);color:var(--green)">Referees notified</span>' : ""}
+        </div>
+      </div>
+      <div class="right">
+        <select class="status" data-id="${a.id}" aria-label="Status">${STATUSES.map(x => `<option ${x===s.status?"selected":""}>${x}</option>`).join("")}</select>
+        <span class="chev">▶</span>
+      </div>
+    </div>
+    <div class="body">
+      ${flags}
+      <div class="grid" style="margin-top:${flags?"10px":"0"}">${rows.map(r => `<div class="k">${r[0]}</div><div>${r[1]}</div>`).join("")}</div>
+      <div class="notes">
+        <textarea data-id="${a.id}" placeholder="Your notes: modules used, who you emailed, what's missing…">${esc(s.notes)}</textarea>
+        <label><input type="checkbox" class="refs" data-id="${a.id}" ${s.refs?"checked":""}> Referees notified</label>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- filters ---------- */
+function fillSelect(id, values, label){
+  const el = document.getElementById(id);
+  [...new Set(values)].sort().forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o); });
+}
+fillSelect("fCountry", APPS.map(a => a.country));
+fillSelect("fVia", APPS.map(viaKey));
+fillSelect("fFit", APPS.map(a => a.fit).filter(f => f !== "—"));
+STATUSES.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; document.getElementById("fStatus").appendChild(o); });
+
+function passes(a){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const c = document.getElementById("fCountry").value, v = document.getElementById("fVia").value,
+        f = document.getElementById("fFit").value, s = document.getElementById("fStatus").value;
+  if (c && a.country !== c) return false;
+  if (v && viaKey(a) !== v) return false;
+  if (f && a.fit !== f) return false;
+  if (s && st(a.id).status !== s) return false;
+  if (q){
+    const hay = [a.inst,a.group,a.title,a.city,a.country,a.focus,a.via,a.ajo||"",a.flags.join(" "),a.contacts.map(x=>x.n+" "+x.e).join(" "),st(a.id).notes].join(" ").toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const open = APPS.filter(a => daysLeft(a) === null || daysLeft(a) >= 0)
+    .sort((a,b) => (a.due||"9999") < (b.due||"9999") ? -1 : (a.due||"9999") > (b.due||"9999") ? 1 : a.inst.localeCompare(b.inst));
+  const closed = APPS.filter(a => daysLeft(a) !== null && daysLeft(a) < 0).sort((a,b) => a.due < b.due ? 1 : -1);
+
+  let html = "", lastKey = null;
+  open.filter(passes).forEach(a => {
+    const key = a.due || "rolling";
+    if (key !== lastKey){
+      const n = daysLeft(a);
+      html += `<div class="group"><h2>${a.due ? fmt(a.due) : "No fixed deadline"}</h2><span class="cd">${a.due ? countdown(n) : "rolling"}</span></div>`;
+      lastKey = key;
+    }
+    html += cardHTML(a);
+  });
+  document.getElementById("list").innerHTML = html || '<div class="empty">No open applications match these filters.</div>';
+  const cl = closed.filter(passes);
+  document.getElementById("closedList").innerHTML = cl.map(cardHTML).join("") || '<div class="empty">None.</div>';
+  document.getElementById("closedSum").textContent = `Closed (${cl.length}) — deadline already passed`;
+  renderStats(open, closed);
+}
+
+function renderStats(open, closed){
+  const dated = open.filter(a => a.due);
+  const active = a => !["Submitted","Skipping"].includes(st(a.id).status);
+  const wk = dated.filter(a => daysLeft(a) <= 7 && active(a)).length;
+  const two = dated.filter(a => daysLeft(a) <= 14 && active(a)).length;
+  const sub = APPS.filter(a => st(a.id).status === "Submitted").length;
+  const next = dated.filter(active)[0];
+  const ajoLetters = open.filter(a => a.via === "AJO" && active(a)).length;
+  const emailLetters = open.filter(a => a.via !== "AJO" && active(a) && /email|sent|address/i.test(a.letters)).length;
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><div class="n">${open.length}</div><div class="l">Open postings</div></div>
+    <div class="stat hot"><div class="n">${wk}</div><div class="l">Due within 7 days (not done)</div></div>
+    <div class="stat"><div class="n">${two}</div><div class="l">Due within 14 days (not done)</div></div>
+    <div class="stat"><div class="n">${sub}</div><div class="l">Marked submitted</div></div>
+    <div class="stat"><div class="n" style="font-size:16px;padding-top:6px">${next ? esc(next.inst.split(" — ")[0].split(",")[0]) : "—"}</div><div class="l">Next up${next ? " · " + countdown(daysLeft(next)) : ""}</div></div>
+    <div class="stat"><div class="n">${ajoLetters} / ${emailLetters}</div><div class="l">Letters via AJO / by email to referees</div></div>`;
+}
+
+function renderTimeline(){
+  const track = document.getElementById("track");
+  const dated = APPS.filter(a => a.due && daysLeft(a) >= 0);
+  const span = Math.max(30, Math.max(...dated.map(daysLeft)) + 7);
+  let h = `<div class="todayline" style="left:0%" title="Today"></div><span class="tick" style="left:0%">Today</span>`;
+  for (let i = 1; i <= span; i++){
+    const d = new Date(today.getTime() + i*DAY);
+    if (d.getDate() === 1){
+      const p = i/span*100;
+      h += `<div class="tickline" style="left:${p}%"></div><span class="tick" style="left:${p}%">${d.toLocaleDateString("en-GB",{month:"short"})}</span>`;
+    }
+  }
+  const stack = {};
+  dated.forEach(a => {
+    const n = daysLeft(a), p = n/span*100, k = a.due;
+    stack[k] = (stack[k]||0) + 1;
+    const col = n <= 3 ? "var(--red)" : n <= 7 ? "var(--orange)" : n <= 14 ? "var(--amber)" : "var(--accent)";
+    h += `<div class="dot" data-target="c-${a.id}" title="${esc(a.inst)} — ${esc(fmt(a.due))}" style="left:${Math.max(p,0.8)}%;bottom:${4 + (stack[k]-1)*14}px;background:${col}"></div>`;
+  });
+  track.innerHTML = h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const dot = e.target.closest(".dot");
+  if (dot){ const c = document.getElementById(dot.dataset.target); if (c){ c.classList.add("open"); c.scrollIntoView({behavior:"smooth", block:"center"}); } return; }
+  if (e.target.closest("select,textarea,input,a,label")) return;
+  const head = e.target.closest(".head");
+  if (head) head.parentElement.classList.toggle("open");
+});
+document.addEventListener("change", e => {
+  const id = e.target.dataset.id;
+  if (e.target.classList.contains("status")){ st(id).status = e.target.value; save(); keepOpen(render); }
+  if (e.target.classList.contains("refs")){ st(id).refs = e.target.checked; save(); keepOpen(render); }
+});
+document.addEventListener("input", e => {
+  if (e.target.tagName === "TEXTAREA" && e.target.dataset.id){ st(e.target.dataset.id).notes = e.target.value; save(); }
+});
+function keepOpen(fn){
+  const openIds = [...document.querySelectorAll(".card.open")].map(c => c.id);
+  const closedOpen = document.getElementById("closedSec").open;
+  fn();
+  openIds.forEach(id => { const c = document.getElementById(id); if (c) c.classList.add("open"); });
+  document.getElementById("closedSec").open = closedOpen;
+}
+["q","fCountry","fVia","fFit","fStatus"].forEach(id => document.getElementById(id).addEventListener("input", () => keepOpen(render)));
+let expanded = false;
+document.getElementById("expandAll").onclick = () => {
+  expanded = !expanded;
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("open", expanded));
+  document.getElementById("expandAll").textContent = expanded ? "Collapse all" : "Expand all";
+};
+document.getElementById("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "postdoc-progress-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+};
+document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
+document.getElementById("importFile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { Object.assign(state, JSON.parse(r.result)); save(); keepOpen(render); } catch(err){ console.log("Import failed", err); } };
+  r.readAsText(f);
+};
+
+render();
+renderTimeline();
+</script>
+</body>
+</html>
