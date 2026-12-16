@@ -117,7 +117,7 @@
   <div id="list"></div>
   <details class="closed-sec" id="closedSec"><summary id="closedSum">Closed</summary><div id="closedList"></div></details>
 
-  <p class="foot">Statuses, notes and referee ticks are saved in this browser only (localStorage). Use Export/Import to move them to another device. Data compiled 7 Dec 2026 from the job pages you pasted; "Fit" and "Module" are suggestions — override them in your notes.</p>
+  <p class="foot">Statuses, notes and referee ticks are saved in this browser only (localStorage). Use Export/Import to move them to another device. Data compiled 7 Dec 2026 (4 postings added 16 Dec) from the job pages you pasted; "Fit" and "Module" are suggestions — override them in your notes.</p>
 </div>
 
 <script>
@@ -450,6 +450,52 @@ const APPS = [
   module:"Early Universe / Methods", fit:"Low–medium", fitNote:"DM plus AI-for-physics connect to your work.", src:"AcademicJobsOnline"
 },
 {
+  id:"hawaii-ifa", inst:"University of Hawaiʻi — Institute for Astronomy (Hilo)", group:"David Jones — Hawaiʻi Supernova Flows, Roman SN Cosmology PIT, Blast",
+  title:"Supernovae & Cosmology Postdoctoral Fellow (ID# 226762)", city:"Hilo, HI", country:"United States",
+  due:"2026-12-23", dueNote:"23 Dec 2026, 11:59 PM Hawaiʻi time (= 24 Dec, 11:59 Israel time), or until filled", via:"Portal (RCUH)",
+  apply:"https://www.rcuh.com/opportunities/job-openings/",
+  start:"—", duration:"Regular full-time (continuation subject to funds)", salary:"$6,208–6,667 per month",
+  docs:["Cover letter","Resume (CV)","List of professional references","Copy of degree(s) / unofficial or official transcript(s) / certificate(s)","(No research statement requested)"],
+  letters:"3, sent to ifahr@hawaii.edu by the closing date",
+  contacts:[{n:"David Jones (inquiries, phone 808-932-2313)",e:"ifahr@hawaii.edu"},{n:"RCUH recruitment (late documents)",e:"rcuh_recruitment@rcuh.com"}],
+  focus:"SN Ia optical-NIR peculiar velocities / local structure; Roman high-latitude SN cosmology tools; host-galaxy inference (Blast); own research in time-domain astronomy or cosmology",
+  flags:["The PhD degree isn't awarded yet. Upload your MSc degree and the provisional PhD certificate, and say so in the cover letter.","Outreach is part of the job (Maunakea Scholars, HI-STAR). Use your outreach evidence in the cover letter.","The ad gives only a phone number for David Jones; letters and HR questions go to ifahr@hawaii.edu."],
+  module:"Late Universe", fit:"Medium-high", fitNote:"SN cosmology and cosmological inference match your distance-ladder work; you'd be new to SN photometry and host-galaxy fitting.", src:"AAS Job Register"
+},
+{
+  id:"psu-leja", inst:"Penn State University — Astronomy & Astrophysics", group:"Joel Leja & Jakob Helton",
+  title:"Postdoctoral Researcher — Observational Galaxy Evolution", city:"University Park, PA", country:"United States",
+  due:"2026-12-31", dueNote:"Accepted until 31 Dec 2026", via:"Portal (Workday)", apply:"",
+  start:"—", duration:"1 year (term discussed at interview; extendable)", salary:"—",
+  docs:["ONE single PDF containing:","Cover letter","CV","Statement of research interests (max 3 pages incl. tables/figures; references at the end don't count)"],
+  letters:"3, requested from finalists only", contacts:[{n:"Joel Leja",e:"joel.leja@psu.edu"}],
+  focus:"Half time: abundance and clustering of early-Universe galaxies with Roman + JWST; half own project (SED modelling, formation histories, data-intensive methods); Subaru PFS GE survey",
+  flags:["The Workday link in your paste was truncated. Search the Penn State Workday listing.","Wants observational extragalactic experience (preferred, not required)."],
+  module:"Methods", fit:"Low", fitNote:"Galaxy-evolution observations; only the inference/data-methods half overlaps.", src:"AAS Job Register"
+},
+{
+  id:"cuny-delgado", inst:"CUNY Graduate Center", group:"Ana Maria Delgado (Simons Empire Faculty Fellow)",
+  title:"Empire Postdoctoral Research Fellow (computational cosmology)", city:"New York, NY", country:"United States",
+  due:"2027-01-06", dueNote:"6 Jan 2027 (ref. JR5503)", via:"Portal (Workday)", apply:"",
+  start:"~1 Sep 2027", duration:"2 years", salary:"$85,000/yr",
+  docs:["ONE single PDF containing:","Cover letter","3-page research statement","CV","Names + emails of 3 letter writers"],
+  letters:"Names only (3)", contacts:[{n:"Ana Maria Delgado",e:""}],
+  focus:"LSS systematics; ML/AI-driven mock observables and pipeline optimisation; weak-lensing statistics, galaxy–halo connection; priority access to Empire AI (GPU)",
+  flags:["The Workday link in your paste was truncated. Search RFCUNY Workday for JR5503.","Preferred: GPU programming, HPC simulations, LSS/weak-lensing background."],
+  module:"Methods / Late Universe", fit:"Medium", fitNote:"Systematics robustness plus JAX/ML tools fit the brief; the LSS/weak-lensing background is the gap.", src:"AAS Job Register"
+},
+{
+  id:"polytechnique", inst:"École Polytechnique — Leprince-Ringuet Laboratory (LLR)", group:"Roger de Belsunce",
+  title:"Postdoctoral Researcher in Cosmology and Artificial Intelligence", city:"Paris (Palaiseau)", country:"France",
+  due:"2027-01-10", dueNote:"10 Jan 2027", via:"Email (route not stated)", apply:"mailto:roger.de-belsunce@polytechnique.edu",
+  start:"Oct 2027", duration:"2 years (+ up to 2)", salary:"—",
+  docs:["CV including publication list","Research statement (past work + future interests)","Names and contact details of 3 academic referees"],
+  letters:"Referee names only (3)", contacts:[{n:"Roger de Belsunce",e:"roger.de-belsunce@polytechnique.edu"}],
+  focus:"Optimal information extraction from high-z LSS + CMB: field-level inference, generative-DL simulations, higher-order estimators, optimal compression; neutrino mass and primordial non-Gaussianity",
+  flags:["The ad doesn't say where to submit. Email de Belsunce to ask, which is also a natural opening for your inquiry."],
+  module:"Methods / Late Universe", fit:"Medium", fitNote:"Inference, ML and CMB-likelihood experience fit well; field-level inference and PNG would be new.", src:"AAS Job Register"
+},
+{
   id:"bimsa", inst:"Beijing Institute of Mathematical Sciences and Applications (BIMSA)", group:"Institute-wide",
   title:"Postdoctoral positions (math, theoretical physics, CS)", city:"Beijing", country:"China",
   due:null, hardClose:"2027-10-29", dueNote:"No deadline: rolling, listed until 29 Oct 2027", via:"AJO", ajo:"33193",
@@ -501,7 +547,7 @@ const STATUSES = ["Not started","Drafting","Submitted","Skipping"];
 function cardHTML(a){
   const n = daysLeft(a), s = st(a.id);
   const linkTxt = a.apply ? (a.apply.startsWith("mailto:") ? a.apply.replace("mailto:","").split("?")[0] : a.apply) : "";
-  const contacts = a.contacts.length ? a.contacts.map(c => `${esc(c.n)} — <a href="mailto:${esc(c.e)}">${esc(c.e)}</a>`).join("<br>") : "—";
+  const contacts = a.contacts.length ? a.contacts.map(c => c.e ? `${esc(c.n)} — <a href="mailto:${esc(c.e)}">${esc(c.e)}</a>` : esc(c.n)).join("<br>") : "—";
   const rows = [
     ["Deadline", (a.due ? "<b>" + esc(fmt(a.due)) + (a.dueTime ? ", " + a.dueTime + " Israel time" : "") + "</b><br>" : "") + `<span style="color:var(--muted)">${esc(a.dueNote)}</span>`],
     ["Submit via", esc(a.via) + (a.ajo ? " #" + a.ajo : "") + (a.apply ? `<br><a href="${esc(a.apply)}" target="_blank" rel="noopener">${esc(linkTxt)}</a>` : "")],
